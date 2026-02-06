@@ -1,0 +1,62 @@
+{
+  "name": "UserSettings",
+  "type": "object",
+  "properties": {
+    "language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "hi",
+        "ta",
+        "te",
+        "kn",
+        "mr",
+        "bn",
+        "gu",
+        "pa"
+      ],
+      "default": "en",
+      "description": "Preferred language"
+    },
+    "voice_enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Voice assistant enabled"
+    },
+    "voice_alerts": {
+      "type": "boolean",
+      "default": true,
+      "description": "Voice alerts enabled"
+    },
+    "location": {
+      "type": "string",
+      "description": "Farm location"
+    },
+    "latitude": {
+      "type": "number",
+      "description": "Latitude"
+    },
+    "longitude": {
+      "type": "number",
+      "description": "Longitude"
+    },
+    "primary_crops": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Primary crops grown"
+    },
+    "farm_size_acres": {
+      "type": "number",
+      "description": "Total farm size in acres"
+    },
+    "notification_preferences": {
+      "type": "object",
+      "description": "Notification settings"
+    }
+  },
+  "required": [
+    "language"
+  ]
+}

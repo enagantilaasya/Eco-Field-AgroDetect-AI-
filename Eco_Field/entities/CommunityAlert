@@ -1,0 +1,100 @@
+{
+"name": "CommunityAlert",
+  "type": "object",
+  "properties": {
+    "alert_type": {
+      "type": "string",
+      "enum": [
+        "disease_outbreak",
+        "pest_warning",
+        "weather_alert",
+        "market_update"
+      ],
+      "description": "Type of alert"
+    },
+    "title": {
+      "type": "string",
+      "description": "Alert title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Alert description"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "info",
+        "warning",
+        "critical"
+      ],
+      "description": "Alert severity"
+    },
+    "affected_area": {
+      "type": "string",
+      "description": "Affected geographic area"
+    },
+    "affected_crops": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Affected crops"
+    },
+    "prevention_steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Prevention steps"
+    },
+    "report_count": {
+      "type": "number",
+      "description": "Number of reports in area"
+    },
+    "is_active": {
+      "type": "boolean",
+      "description": "Whether alert is active"
+    }
+  },
+  "required": [
+    "alert_type",
+    "title",
+    "severity"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "user_condition": {
+        "role": {
+          "$ne": "guest"
+        }
+      }
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

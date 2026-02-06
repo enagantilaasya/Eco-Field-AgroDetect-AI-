@@ -1,0 +1,100 @@
+{
+  "name": "ProfitCalculation",
+  "type": "object",
+  "properties": {
+    "crop_name": {
+      "type": "string",
+      "description": "Crop being calculated"
+    },
+    "acres": {
+      "type": "number",
+      "description": "Number of acres"
+    },
+    "input_cost": {
+      "type": "number",
+      "description": "Total input cost"
+    },
+    "market_price": {
+      "type": "number",
+      "description": "Expected market price per unit"
+    },
+    "expected_yield": {
+      "type": "number",
+      "description": "Expected yield in kg"
+    },
+    "expected_profit": {
+      "type": "number",
+      "description": "Expected profit"
+    },
+    "expected_loss": {
+      "type": "number",
+      "description": "Expected loss if no action"
+    },
+    "break_even_point": {
+      "type": "number",
+      "description": "Break even yield required"
+    },
+    "with_action_profit": {
+      "type": "number",
+      "description": "Profit if farmer follows suggestions"
+    },
+    "without_action_profit": {
+      "type": "number",
+      "description": "Profit if farmer ignores suggestions"
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "description": "Risk level"
+    }
+  },
+  "required": [
+    "crop_name",
+    "acres"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

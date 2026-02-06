@@ -1,0 +1,96 @@
+{
+  "name": "Consultation",
+  "type": "object",
+  "properties": {
+    "scan_id": {
+      "type": "string",
+      "description": "Related scan ID"
+    },
+    "specialist_name": {
+      "type": "string",
+      "description": "Name of specialist"
+    },
+    "specialist_type": {
+      "type": "string",
+      "enum": [
+        "agronomist",
+        "plant_pathologist",
+        "soil_expert",
+        "pest_specialist"
+      ],
+      "description": "Type of specialist"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "scheduled",
+        "completed",
+        "cancelled"
+      ],
+      "description": "Consultation status"
+    },
+    "scheduled_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Scheduled consultation time"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Consultation notes"
+    },
+    "farmer_issue": {
+      "type": "string",
+      "description": "Farmer's described issue"
+    },
+    "location": {
+      "type": "string",
+      "description": "Farm location"
+    }
+  },
+  "required": [
+    "specialist_type",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "name": "PestCalendar",
+  "type": "object",
+  "properties": {
+    "crop_name": {
+      "type": "string",
+      "description": "Crop name"
+    },
+    "pest_name": {
+      "type": "string",
+      "description": "Pest name"
+    },
+    "risk_week": {
+      "type": "number",
+      "description": "Week number of risk"
+    },
+    "risk_month": {
+      "type": "string",
+      "description": "Month of risk"
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "description": "Risk level"
+    },
+    "prevention_steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Prevention steps"
+    },
+    "season": {
+      "type": "string",
+      "enum": [
+        "kharif",
+        "rabi",
+        "zaid"
+      ],
+      "description": "Season"
+    },
+    "soil_type": {
+      "type": "string",
+      "description": "Applicable soil type"
+    }
+  },
+  "required": [
+    "crop_name",
+    "pest_name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": {
+          "$ne": "guest"
+        }
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "write": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

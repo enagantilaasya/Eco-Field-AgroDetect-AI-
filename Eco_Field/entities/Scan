@@ -1,0 +1,140 @@
+{
+  "name": "Scan",
+  "type": "object",
+  "properties": {
+    "scan_type": {
+      "type": "string",
+      "enum": [
+        "disease",
+        "soil",
+        "seed",
+        "growth"
+      ],
+      "description": "Type of scan performed"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Uploaded image URL"
+    },
+    "plant_type": {
+      "type": "string",
+      "description": "Detected plant type"
+    },
+    "disease_name": {
+      "type": "string",
+      "description": "Detected disease name if any"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "description": "Severity level"
+    },
+    "confidence_score": {
+      "type": "number",
+      "description": "AI confidence percentage"
+    },
+    "soil_type": {
+      "type": "string",
+      "description": "Detected soil type"
+    },
+    "soil_health_score": {
+      "type": "number",
+      "description": "Soil health score 0-100"
+    },
+    "seed_quality_score": {
+      "type": "number",
+      "description": "Seed quality score 0-100"
+    },
+    "growth_stage": {
+      "type": "string",
+      "enum": [
+        "germination",
+        "vegetative",
+        "flowering",
+        "fruiting",
+        "harvest"
+      ],
+      "description": "Plant growth stage"
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "AI recommendations"
+    },
+    "recommended_crops": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Recommended crops for soil"
+    },
+    "location": {
+      "type": "string",
+      "description": "Location of scan"
+    },
+    "weather_data": {
+      "type": "object",
+      "description": "Weather at time of scan"
+    },
+    "needs_specialist": {
+      "type": "boolean",
+      "description": "Whether specialist consultation is recommended"
+    },
+    "language": {
+      "type": "string",
+      "description": "Language used for scan"
+    }
+  },
+  "required": [
+    "scan_type",
+    "image_url"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
