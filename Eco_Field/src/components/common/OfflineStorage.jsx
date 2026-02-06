@@ -147,4 +147,5 @@ export const getCachedData = async (type) => {
     console.error('Get cache error:', e);
     return [];
   }
+
 };
